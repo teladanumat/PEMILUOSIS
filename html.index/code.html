@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Pemilihan OSIS SMPIT ARROUDLOH</title>
+<style>
+:root{--primary:#22c55e;--primary-hover:#16a34a;--primary-soft:rgba(34,197,94,.14);--border:#22c55e;--bg:#090d16;--surface:#111827;--surface-2:#0f172a;--text:#f8fafc;--muted:#94a3b8;--danger:#ef4444;--line:#334155;--rb:18px;--rp:999px;--rf:12px}
+*{box-sizing:border-box}
+body{margin:0;padding:24px 16px 76px;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;overflow-x:hidden}
+body.login-mode::before{content:"";position:fixed;inset:-20%;z-index:0;pointer-events:none;background:radial-gradient(circle at 0 0,rgba(239,68,68,.24),transparent 42%),radial-gradient(circle at 100% 0,rgba(34,197,94,.24),transparent 44%),radial-gradient(circle at 100% 100%,rgba(59,130,246,.26),transparent 45%),radial-gradient(circle at 0 100%,rgba(168,85,247,.22),transparent 44%);filter:blur(42px);animation:rgb 12s ease-in-out infinite alternate}
+@keyframes rgb{0%{transform:scale(1);opacity:.85}50%{transform:translate(-3%,2%) scale(1.08) rotate(4deg);opacity:1}100%{transform:translate(3%,-2%) scale(1.05) rotate(-4deg);opacity:.9}}
+.top-corner-logo{position:fixed;top:14px;z-index:45;display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 8px;border-radius:16px;background:rgba(15,23,42,.68);border:1px solid rgba(34,197,94,.35);backdrop-filter:blur(8px)}
+.top-corner-logo.left{left:16px}.top-corner-logo.right{right:16px}
+.top-corner-logo img{width:58px;height:58px;object-fit:contain;display:block;filter:drop-shadow(0 0 8px rgba(34,197,94,.25))}
+.top-corner-label{font-size:.65rem;font-weight:700;color:#86efac;line-height:1.1}
+@media(max-width:640px){.top-corner-logo{top:10px;padding:5px 6px}.top-corner-logo.left{left:10px}.top-corner-logo.right{right:10px}.top-corner-logo img{width:44px;height:44px}}
+.page-wrap{position:relative;z-index:1;max-width:980px;margin:0 auto;padding-top:28px}
+.heading{text-align:center;font-size:clamp(1.5rem,3.4vw,2.3rem);font-weight:800;line-height:1.35;margin:0 0 24px}
+.heading-char{display:inline-block;background:linear-gradient(90deg,#4ade80,#38bdf8,#c084fc,#fb923c);-webkit-background-clip:text;background-clip:text;color:transparent;will-change:transform}
+.heading-space{display:inline-block;width:.35em}
+.anim-wave-tilt{animation:waveTilt 2.4s ease-in-out infinite}
+.anim-bounce-pop{animation:bouncePop 2.1s ease-in-out infinite}
+.anim-sway-float{animation:swayFloat 2.8s ease-in-out infinite}
+@keyframes waveTilt{0%,100%{transform:none}25%{transform:translateY(-9px) rotate(-3.5deg) scale(1.04)}50%{transform:translateY(3px) scale(.98)}75%{transform:translateY(-6px) rotate(3.5deg) scale(1.03)}}
+@keyframes bouncePop{0%,100%{transform:none}30%{transform:translateY(-11px) scale(1.07)}60%{transform:translateY(2px) scale(.96)}80%{transform:translateY(-4px) scale(1.02)}}
+@keyframes swayFloat{0%,100%{transform:none}33%{transform:translate(2px,-8px) rotate(3deg)}66%{transform:translate(-2px,4px) rotate(-3deg)}}
+@media(prefers-reduced-motion:reduce){.heading-char,body.login-mode::before{animation:none}}
+.topbar{display:none;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;border:2px solid var(--border);border-radius:var(--rb);background:var(--surface);padding:10px 14px;margin-bottom:20px}
+.topbar.active{display:flex}
+.user-badge{font-size:.92rem;font-weight:600}
+.nav-tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab-btn{border:1.5px solid var(--border);border-radius:var(--rp);background:var(--surface-2);color:var(--text);padding:7px 14px;font-size:.88rem;font-weight:600;cursor:pointer}
+.tab-btn.active,.tab-btn:hover{background:var(--primary);color:#052e16}
+.login-box{position:relative;max-width:440px;margin:0 auto;border:2px solid var(--border);border-radius:var(--rb);background:rgba(17,24,39,.92);backdrop-filter:blur(8px);padding:20px}
+.field-group{margin-top:12px}.field-group:first-child{margin-top:0}
+.field-label{display:block;text-align:left;font-size:.9rem;font-weight:600;margin-bottom:6px}
+.green-textbox,.green-textarea{width:100%;border:1.5px solid var(--border);background:var(--surface-2);color:var(--text);padding:8px 14px;font-size:.9rem;font-family:inherit;outline:none}
+.green-textbox{border-radius:var(--rp)}
+.green-textarea{border-radius:14px;min-height:64px;resize:vertical}
+.green-textbox::placeholder,.green-textarea::placeholder{color:#64748b}
+.green-textbox:focus,.green-textarea:focus{box-shadow:0 0 0 2px rgba(34,197,94,.24)}
+.password-wrapper{position:relative;display:flex;align-items:center}
+.password-wrapper .green-textbox{padding-right:38px}
+.eye-btn{position:absolute;right:6px;background:transparent;border:none;color:var(--primary);width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.eye-btn svg{width:18px;height:18px}
+.role-options{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
+.role-item{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border:1.5px solid var(--border);border-radius:var(--rp);background:var(--surface-2);font-size:.88rem;font-weight:500;cursor:pointer}
+.role-item input{accent-color:var(--primary);width:15px;height:15px}
+.btn{border:1.5px solid var(--border);border-radius:var(--rp);background:var(--primary);color:#052e16;padding:7px 14px;font-size:.86rem;font-weight:700;cursor:pointer}
+.btn:hover:not(:disabled){background:var(--primary-hover);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn-outline{background:var(--surface-2);color:var(--primary)}
+.btn-outline:hover:not(:disabled){background:var(--primary-soft);color:#86efac}
+.btn-danger{border-color:var(--danger);background:var(--danger);color:#fff}
+.btn-danger:hover:not(:disabled){background:#dc2626}
+.btn-sm{padding:5px 11px;font-size:.8rem}
+.status-msg{margin-top:10px;font-size:.88rem;font-weight:500;min-height:1.2em}
+.view-section{display:none}.view-section.active{display:block}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:20px}
+.stat-card{border:2px solid var(--border);border-radius:var(--rb);padding:14px;background:var(--surface)}
+.stat-label{font-size:.84rem;color:var(--muted);font-weight:600}
+.stat-value{font-size:1.6rem;font-weight:800;color:var(--primary);margin-top:4px}
+.admin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin-bottom:20px}
+.card{border:2px solid var(--border);border-radius:var(--rb);background:var(--surface);padding:16px}
+.card h2,.card h3{margin:0 0 12px;font-size:1.08rem;color:#4ade80}
+.table-wrap{overflow-x:auto;margin-top:12px;border-radius:12px}
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+th,td{border:1px solid var(--line);padding:8px 9px;text-align:left;vertical-align:top}
+th{background:var(--surface-2);color:#4ade80;font-weight:700}
+.result-item{border:1.5px solid var(--line);border-radius:14px;padding:11px;margin-bottom:10px;background:var(--surface-2)}
+.result-item.winner{border:2px solid var(--primary);background:var(--primary-soft)}
+.result-header{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:.92rem;font-weight:700;margin-bottom:7px}
+.progress-track{width:100%;height:14px;background:#1e293b;border-radius:var(--rp);overflow:hidden}
+.progress-fill{height:100%;background:var(--primary);border-radius:var(--rp);transition:width .3s ease}
+.winner-banner{display:none;border:2px solid var(--primary);border-radius:14px;background:var(--primary-soft);padding:14px;margin-top:14px;font-size:.92rem}
+.winner-banner.show{display:block}
+.candidate-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;justify-content:center;max-width:780px;margin:0 auto}
+.candidate-grid.count-1{grid-template-columns:minmax(200px,240px)}
+.candidate-grid.count-2{grid-template-columns:repeat(2,minmax(200px,240px))}
+@media(max-width:640px){.candidate-grid,.candidate-grid.count-2,.candidate-grid.count-3{grid-template-columns:repeat(2,minmax(0,1fr))}.candidate-grid.count-1{grid-template-columns:minmax(180px,260px)}}
+.candidate-card{border:2px solid var(--border);border-radius:var(--rb);background:var(--surface-2);padding:10px;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
+.candidate-photo{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border:1.5px solid var(--border);border-radius:var(--rf);background:#020617}
+.candidate-no{display:inline-block;background:var(--primary);color:#052e16;font-size:.72rem;font-weight:800;padding:2px 8px;border-radius:var(--rp);margin-bottom:5px}
+.candidate-name{margin:0 0 4px;font-size:.92rem;font-weight:700;line-height:1.3}
+.candidate-vm{margin:0;font-size:.78rem;color:var(--muted);white-space:pre-line;line-height:1.4;max-height:82px;overflow-y:auto}
+.creator-credit-wrap{width:100%;margin-top:32px;padding-right:48px;display:flex;justify-content:center}
+.creator-credit{font-size:.78rem;color:var(--muted);text-align:center;background:rgba(15,23,42,.85);border:1px solid rgba(34,197,94,.28);border-radius:var(--rp);padding:6px 14px}
+.bottom-right-copyright{position:fixed;right:14px;bottom:12px;z-index:50;display:flex;align-items:center;gap:6px}
+.copyright-badge-text{display:none;border:1.5px solid var(--border);border-radius:var(--rp);background:rgba(17,24,39,.96);color:#4ade80;padding:5px 11px;font-size:.78rem;font-weight:700;white-space:nowrap}
+.copyright-badge-text.show{display:inline-block}
+.copyright-btn{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:var(--rp);border:1.5px solid var(--border);background:rgba(15,23,42,.92);color:#4ade80;font-weight:800;cursor:pointer}
+.copyright-btn:hover{background:var(--primary);color:#052e16}
+</style>
+</head>
+<body class="login-mode">
+<!-- Letakkan logo-sekolah.png dan logo-osis.png satu folder dengan file ini -->
+<div class="top-corner-logo left"><img src="logo-sekolah.png" alt="Logo SMPIT Ar-Roudloh" onerror="this.parentElement.style.display='none'" /><span class="top-corner-label">SMPIT ARROUDLOH</span></div>
+<div class="top-corner-logo right"><img src="logo-osis.png" alt="Logo OSIS" onerror="this.parentElement.style.display='none'" /><span class="top-corner-label">OSIS</span></div>
+
+<div class="page-wrap">
+  <h1 class="heading">Pemilihan OSIS SMPIT ARROUDLOH</h1>
+
+  <header class="topbar" id="topbar">
+    <div class="user-badge" id="userBadge"></div>
+    <div class="nav-tabs">
+      <button type="button" class="tab-btn active" data-tab="adminDashboard" id="tabAdmin">Dashboard Administrator</button>
+      <button type="button" class="tab-btn" data-tab="studentVoting" id="tabVoting">Halaman Voting Siswa</button>
+      <button type="button" class="btn btn-outline btn-sm" id="logoutBtn">Keluar</button>
+    </div>
+  </header>
+
+  <section class="view-section active" id="loginView">
+    <form class="login-box" id="loginForm">
+      <div class="field-group">
+        <label for="usernameInput" class="field-label">Username</label>
+        <input type="text" id="usernameInput" class="green-textbox" placeholder="Masukkan username..." required />
+      </div>
+      <div class="field-group">
+        <label for="passwordInput" class="field-label">Password</label>
+        <div class="password-wrapper">
+          <input type="password" id="passwordInput" class="green-textbox" placeholder="Masukkan password..." required />
+          <button type="button" id="togglePasswordBtn" class="eye-btn" aria-label="Tampilkan password" title="Tampilkan password">
+            <svg id="eyeOpenIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+            <svg id="eyeClosedIcon" style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.94 10.94 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>
+          </button>
+        </div>
+      </div>
+      <div class="field-group">
+        <span class="field-label">Masuk sebagai:</span>
+        <div class="role-options">
+          <label class="role-item"><input type="radio" name="role" value="administrator" required /><span>Administrator</span></label>
+          <label class="role-item"><input type="radio" name="role" value="siswa" required /><span>Siswa</span></label>
+        </div>
+      </div>
+      <div class="field-group"><button type="submit" class="btn">Masuk</button></div>
+      <p class="status-msg" id="loginStatus"></p>
+    </form>
+  </section>
+
+  <section class="view-section" id="adminDashboard">
+    <div class="stats-grid">
+      <div class="stat-card"><div class="stat-label">Total Akun Siswa</div><div class="stat-value" id="statStudents">0</div></div>
+      <div class="stat-card"><div class="stat-label">Total Kandidat</div><div class="stat-value" id="statCandidates">0</div></div>
+      <div class="stat-card"><div class="stat-label">Total Suara Masuk</div><div class="stat-value" id="statVotes">0</div></div>
+      <div class="stat-card"><div class="stat-label">Partisipasi Siswa</div><div class="stat-value" id="statParticipation">0%</div></div>
+    </div>
+
+    <div class="admin-grid">
+      <div class="card">
+        <h2>1. Buat Akun Akses Siswa</h2>
+        <form id="createStudentForm">
+          <div class="field-group"><label for="studentName" class="field-label">Nama Lengkap &amp; Kelas</label><input type="text" id="studentName" class="green-textbox" placeholder="Contoh: Ahmad Fauzi - 8A" required /></div>
+          <div class="field-group"><label for="studentUsername" class="field-label">Username Siswa</label><input type="text" id="studentUsername" class="green-textbox" placeholder="Contoh: siswa01" required /></div>
+          <div class="field-group"><label for="studentPassword" class="field-label">Password Siswa</label><input type="text" id="studentPassword" class="green-textbox" placeholder="Buat password siswa..." required /></div>
+          <div class="field-group"><button type="submit" class="btn">Simpan Akun Siswa</button></div>
+          <p class="status-msg" id="studentFormMsg"></p>
+        </form>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Nama / Kelas</th><th>Username</th><th>Password</th><th>Status Vote</th><th>Aksi</th></tr></thead>
+            <tbody id="studentTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>2. Input Kandidat Pemilihan</h2>
+        <form id="addCandidateForm">
+          <div class="field-group"><label for="candidateNumber" class="field-label">Nomor Kandidat</label><input type="number" min="1" id="candidateNumber" class="green-textbox" placeholder="Contoh: 1" required /></div>
+          <div class="field-group"><label for="candidateName" class="field-label">Nama Kandidat</label><input type="text" id="candidateName" class="green-textbox" placeholder="Contoh: Siti Aminah &amp; Rizky" required /></div>
+          <div class="field-group"><label for="candidateImageFile" class="field-label">Gambar Kandidat (Upload File)</label><input type="file" id="candidateImageFile" class="green-textbox" accept="image/*" /></div>
+          <div class="field-group"><label for="candidateImageUrl" class="field-label">Atau Link / URL Gambar (Opsional)</label><input type="url" id="candidateImageUrl" class="green-textbox" placeholder="https://contoh.com/foto-kandidat.jpg" /></div>
+          <div class="field-group"><label for="candidateVisionMission" class="field-label">Visi dan Misi</label><textarea id="candidateVisionMission" class="green-textarea" placeholder="Tuliskan visi dan misi kandidat..." required></textarea></div>
+          <div class="field-group"><button type="submit" class="btn">Tambah Kandidat</button></div>
+          <p class="status-msg" id="candidateFormMsg"></p>
+        </form>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:12px">
+        <h2 style="margin:0">3. Pantauan Hasil Voting &amp; Sistem Penentuan Pemenang</h2>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button type="button" class="btn" id="pickWinnerBtn">Jalankan Sistem Pilih Pemenang</button>
+          <button type="button" class="btn btn-outline" id="resetWinnerBtn">Reset Status Pemenang</button>
+        </div>
+      </div>
+      <div id="voteResultsContainer"></div>
+      <div class="winner-banner" id="winnerBanner"></div>
+    </div>
+
+    <div class="card" style="margin-top:20px">
+      <h2>Daftar Kandidat Terdaftar</h2>
+      <div class="candidate-grid" id="adminCandidateList"></div>
+    </div>
+  </section>
+
+  <section class="view-section" id="studentVoting">
+    <div class="card" style="margin-bottom:20px">
+      <h2>Pilih Kandidat Ketua &amp; Wakil OSIS</h2>
+      <p id="votingNotice" class="status-msg" style="margin-top:0"></p>
+    </div>
+    <div class="candidate-grid" id="studentCandidateList"></div>
+  </section>
+
+  <div class="creator-credit-wrap">
+    <footer class="creator-credit">Created by Muhammad Rafif Natha Andita (11) &amp; Muhammad Farhan Zaenudin (09), angkatan ke-2 untuk SMPIT ARROUDLOH</footer>
+  </div>
+</div>
+
+<div class="bottom-right-copyright">
+  <span id="copyrightText" class="copyright-badge-text">All right reserved</span>
+  <button type="button" id="copyrightBtn" class="copyright-btn" aria-label="Informasi hak cipta" title="Hak Cipta">&copy;</button>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.js"></script>
+<script>
+const SUPABASE_URL = "https://lovamsckrlhdiosoljpa.supabase.co";
+const SUPABASE_KEY = "sb_publishable_9tf_vUV99eIhN4GP_krYsQ_a-tuLzOa";
+const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+let db = { students: [], candidates: [], declaredWinnerIds: [] };
+let currentSession = null;
+let adminAuth = null;
+let voting = false;
+
+const $ = (id) => document.getElementById(id);
+async function rpc(fn, args) {
+  const { data, error } = await sb.rpc(fn, args);
+  if (error) throw error;
+  return data;
+}
+const A = () => ({ p_user: adminAuth.u, p_pass: adminAuth.p });
+const errText = (err) => err.message || String(err);
+
+async function loadAdminData() {
+  const d = await rpc("admin_state", A());
+  db = { students: d.students, candidates: d.candidates, declaredWinnerIds: d.winners };
+  renderAll();
+}
+async function loadPublicCandidates() {
+  const c = await rpc("public_candidates");
+  db.candidates = c.map((x) => ({ ...x, votes: 0 }));
+  renderAll();
+}
+
+// ===== Tampilan dasar =====
+$("copyrightBtn").addEventListener("click", (e) => { e.stopPropagation(); $("copyrightText").classList.toggle("show"); });
+document.addEventListener("click", () => $("copyrightText").classList.remove("show"));
+
+(function animateHeading() {
+  const el = document.querySelector(".heading");
+  const text = el.textContent.trim();
+  const motions = ["anim-wave-tilt", "anim-bounce-pop", "anim-sway-float"];
+  el.textContent = "";
+  let n = 0;
+  for (const ch of text) {
+    const span = document.createElement("span");
+    if (ch === " ") { span.className = "heading-space"; span.innerHTML = "&nbsp;"; el.appendChild(span); continue; }
+    span.textContent = ch;
+    span.className = "heading-char " + motions[n % 3];
+    span.style.animationDelay = (n * 0.08).toFixed(2) + "s";
+    el.appendChild(span);
+    n++;
+  }
+})();
+
+const passwordInput = $("passwordInput");
+$("togglePasswordBtn").addEventListener("click", () => {
+  const hidden = passwordInput.type === "password";
+  passwordInput.type = hidden ? "text" : "password";
+  $("eyeOpenIcon").style.display = hidden ? "none" : "block";
+  $("eyeClosedIcon").style.display = hidden ? "block" : "none";
+});
+
+function showView(viewId) {
+  document.querySelectorAll(".view-section").forEach((s) => s.classList.remove("active"));
+  $(viewId).classList.add("active");
+  document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === viewId));
+  document.body.classList.toggle("login-mode", viewId === "loginView");
+}
+
+function updateHeader() {
+  const topbar = $("topbar");
+  if (!currentSession) { topbar.classList.remove("active"); return; }
+  topbar.classList.add("active");
+  const admin = currentSession.role === "administrator";
+  $("userBadge").textContent = `Masuk sebagai: ${admin ? "Administrator" : "Siswa"} (${currentSession.username})`;
+  $("tabAdmin").style.display = admin ? "inline-block" : "none";
+  $("tabVoting").style.display = "inline-block";
+}
+
+function returnToMainLogin(message = "") {
+  currentSession = null;
+  adminAuth = null;
+  db = { students: [], candidates: [], declaredWinnerIds: [] };
+  $("loginForm").reset();
+  passwordInput.type = "password";
+  $("eyeOpenIcon").style.display = "block";
+  $("eyeClosedIcon").style.display = "none";
+  updateHeader();
+  showView("loginView");
+  $("loginStatus").textContent = message;
+}
+
+// ===== Login =====
+$("loginForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const username = $("usernameInput").value.trim();
+  const password = passwordInput.value;
+  const roleRadio = document.querySelector('input[name="role"]:checked');
+  const role = roleRadio ? roleRadio.value : "";
+  const status = $("loginStatus");
+
+  if (!username || !password || !role) { status.textContent = "Lengkapi username, password, dan pilihan peran."; return; }
+  status.textContent = "Memeriksa akun...";
+  try {
+    if (role === "administrator") {
+      const ok = await rpc("login_admin", { p_user: username, p_pass: password });
+      if (!ok) { status.textContent = "Username atau password Administrator tidak sesuai."; return; }
+      adminAuth = { u: username, p: password };
+      currentSession = { role: "administrator", username };
+      await loadAdminData();
+      status.textContent = "";
+      updateHeader();
+      showView("adminDashboard");
+    } else {
+      const r = await rpc("login_student", { p_user: username, p_pass: password });
+      if (r.error === "NOT_FOUND") { status.textContent = "Akun siswa tidak ditemukan atau password salah."; return; }
+      if (r.error === "VOTED") { status.textContent = `Akun "${r.username}" sudah digunakan untuk memilih dan tidak dapat masuk kembali.`; return; }
+      currentSession = { role: "siswa", username: r.username, studentId: r.id, password };
+      await loadPublicCandidates();
+      status.textContent = "";
+      updateHeader();
+      showView("studentVoting");
+    }
+  } catch (err) {
+    currentSession = null;
+    adminAuth = null;
+    status.textContent = "Gagal terhubung ke database: " + errText(err);
+  }
+});
+
+$("logoutBtn").addEventListener("click", () => returnToMainLogin(""));
+
+document.querySelectorAll(".tab-btn").forEach((btn) => {
+  btn.addEventListener("click", async () => {
+    const tab = btn.dataset.tab;
+    if (tab === "adminDashboard" && currentSession?.role !== "administrator") return;
+    showView(tab);
+    try { if (adminAuth) await loadAdminData(); } catch (err) { /* abaikan */ }
+    renderAll();
+  });
+});
+
+// ===== Akun siswa =====
+$("createStudentForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const form = e.target;
+  const name = $("studentName").value.trim();
+  const username = $("studentUsername").value.trim();
+  const password = $("studentPassword").value;
+  const msg = $("studentFormMsg");
+  try {
+    await rpc("admin_add_student", { ...A(), p_name: name, p_username: username, p_password: password });
+    form.reset();
+    msg.textContent = `Akun siswa "${username}" berhasil dibuat.`;
+    await loadAdminData();
+  } catch (err) {
+    msg.textContent = errText(err).includes("DUPLICATE") ? "Username sudah digunakan. Pilih username lain." : "Gagal menyimpan: " + errText(err);
+  }
+});
+
+async function deleteStudent(id) {
+  try { await rpc("admin_delete_student", { ...A(), p_id: id }); await loadAdminData(); }
+  catch (err) { $("studentFormMsg").textContent = "Gagal menghapus: " + errText(err); }
+}
+
+// ===== Kandidat =====
+function readImageResized(file) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    const url = URL.createObjectURL(file);
+    img.onload = () => {
+      const k = Math.min(1, 640 / img.width);
+      const c = document.createElement("canvas");
+      c.width = Math.round(img.width * k);
+      c.height = Math.round(img.height * k);
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      resolve(c.toDataURL("image/jpeg", 0.8));
+    };
+    img.onerror = reject;
+    img.src = url;
+  });
+}
+
+$("addCandidateForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const form = e.target;
+  const number = parseInt($("candidateNumber").value, 10);
+  const name = $("candidateName").value.trim();
+  const file = $("candidateImageFile").files[0];
+  const urlInput = $("candidateImageUrl").value.trim();
+  const vm = $("candidateVisionMission").value.trim();
+  const msg = $("candidateFormMsg");
+  try {
+    let image = `https://placehold.co/600x450/0f172a/4ade80?text=Kandidat+${encodeURIComponent(number)}`;
+    if (file) image = await readImageResized(file);
+    else if (urlInput) image = urlInput;
+    await rpc("admin_add_candidate", { ...A(), p_number: number, p_name: name, p_image: image, p_vm: vm });
+    form.reset();
+    msg.textContent = `Kandidat nomor ${number} (${name}) berhasil ditambahkan.`;
+    await loadAdminData();
+  } catch (err) {
+    msg.textContent = errText(err).includes("DUPLICATE") ? "Nomor kandidat sudah dipakai." : "Gagal menyimpan: " + errText(err);
+  }
+});
+
+async function deleteCandidate(id) {
+  try { await rpc("admin_delete_candidate", { ...A(), p_id: id }); await loadAdminData(); }
+  catch (err) { $("candidateFormMsg").textContent = "Gagal menghapus: " + errText(err); }
+}
+
+// ===== Pemenang =====
+$("pickWinnerBtn").addEventListener("click", async () => {
+  const banner = $("winnerBanner");
+  try {
+    await loadAdminData();
+    if (db.candidates.length === 0) {
+      banner.className = "winner-banner show";
+      banner.innerHTML = "<strong>Belum ada kandidat terdaftar.</strong>";
+      return;
+    }
+    const maxVotes = Math.max(...db.candidates.map((c) => c.votes));
+    if (maxVotes === 0) {
+      banner.className = "winner-banner show";
+      banner.innerHTML = "<strong>Belum ada suara masuk.</strong> Pemenang belum dapat ditentukan karena semua kandidat memiliki 0 suara.";
+      return;
+    }
+    const ids = db.candidates.filter((c) => c.votes === maxVotes).map((c) => c.id);
+    await rpc("admin_set_winners", { ...A(), p_ids: ids });
+    await loadAdminData();
+  } catch (err) {
+    banner.className = "winner-banner show";
+    banner.textContent = "Gagal: " + errText(err);
+  }
+});
+
+$("resetWinnerBtn").addEventListener("click", async () => {
+  try { await rpc("admin_set_winners", { ...A(), p_ids: [] }); await loadAdminData(); }
+  catch (err) { alert("Gagal: " + errText(err)); }
+});
+
+// ===== Voting siswa =====
+async function castVote(candidateId) {
+  if (!currentSession || currentSession.role !== "siswa" || voting) return;
+  voting = true;
+  try {
+    const r = await rpc("cast_vote", { p_student: currentSession.studentId, p_pass: currentSession.password, p_candidate: candidateId });
+    if (r.error) returnToMainLogin("Suara tidak dapat dicatat: akun sudah memilih atau kandidat tidak ditemukan.");
+    else returnToMainLogin(`Suara dari akun "${r.username}" berhasil dicatat. Silakan masukkan akun berikutnya.`);
+  } catch (err) {
+    $("votingNotice").textContent = "Gagal mengirim suara: " + errText(err);
+  } finally {
+    voting = false;
+  }
+}
+
+// ===== Render =====
+function escapeHtml(text) {
+  const div = document.createElement("div");
+  div.textContent = text == null ? "" : text;
+  return div.innerHTML;
+}
+
+function applyGridClass(el, count) {
+  el.classList.remove("count-1", "count-2", "count-3");
+  if (count >= 1) el.classList.add("count-" + Math.min(count, 3));
+}
+
+function candidateCard(c, buttonHtml) {
+  return `
+    <div class="candidate-card">
+      <div>
+        <img src="${escapeHtml(c.image)}" alt="Foto Kandidat ${c.number}" class="candidate-photo" />
+        <div style="margin-top:8px">
+          <span class="candidate-no">No. ${c.number}</span>
+          <h3 class="candidate-name">${escapeHtml(c.name)}</h3>
+          <p class="candidate-vm">${escapeHtml(c.visionMission)}</p>
+        </div>
+      </div>
+      <div>${buttonHtml}</div>
+    </div>`;
+}
+
+function renderStats() {
+  const totalVotes = db.candidates.reduce((a, c) => a + c.votes, 0);
+  const voted = db.students.filter((s) => s.votedFor).length;
+  const pct = db.students.length ? Math.round((voted / db.students.length) * 100) : 0;
+  $("statStudents").textContent = db.students.length;
+  $("statCandidates").textContent = db.candidates.length;
+  $("statVotes").textContent = totalVotes;
+  $("statParticipation").textContent = pct + "%";
+}
+
+function renderStudentsTable() {
+  const tbody = $("studentTableBody");
+  if (!db.students.length) { tbody.innerHTML = '<tr><td colspan="5">Belum ada akun siswa.</td></tr>'; return; }
+  tbody.innerHTML = db.students.map((s) => `
+    <tr>
+      <td>${escapeHtml(s.name)}</td>
+      <td><strong>${escapeHtml(s.username)}</strong></td>
+      <td>${escapeHtml(s.password)}</td>
+      <td>${s.votedFor ? "Sudah Memilih" : "Belum Memilih"}</td>
+      <td><button type="button" class="btn btn-danger btn-sm" onclick="deleteStudent('${s.id}')">Hapus</button></td>
+    </tr>`).join("");
+}
+
+function renderResults() {
+  const container = $("voteResultsContainer");
+  const banner = $("winnerBanner");
+  const total = db.candidates.reduce((a, c) => a + c.votes, 0);
+  if (!db.candidates.length) {
+    container.innerHTML = "<p>Belum ada kandidat untuk dipantau.</p>";
+    banner.className = "winner-banner";
+    return;
+  }
+  container.innerHTML = db.candidates.map((c) => {
+    const pct = total > 0 ? (c.votes / total) * 100 : 0;
+    const win = db.declaredWinnerIds.includes(c.id);
+    return `
+      <div class="result-item ${win ? "winner" : ""}">
+        <div class="result-header">
+          <span>No. ${c.number} — ${escapeHtml(c.name)} ${win ? "🏆 (PEMENANG)" : ""}</span>
+          <span>${c.votes} suara (${pct.toFixed(1)}%)</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+      </div>`;
+  }).join("");
+
+  const winners = db.candidates.filter((c) => db.declaredWinnerIds.includes(c.id));
+  if (!winners.length) { banner.className = "winner-banner"; banner.innerHTML = ""; return; }
+  const pct = total > 0 ? ((winners[0].votes / total) * 100).toFixed(1) : "0.0";
+  banner.className = "winner-banner show";
+  if (winners.length === 1) {
+    banner.innerHTML = `<strong>Hasil Sistem Pemenang:</strong> Kandidat Nomor <strong>${winners[0].number}</strong> — <strong>${escapeHtml(winners[0].name)}</strong> ditetapkan sebagai pemenang dengan <strong>${winners[0].votes} suara (${pct}%)</strong>.`;
+  } else {
+    const names = winners.map((w) => `No. ${w.number} (${escapeHtml(w.name)})`).join(" &amp; ");
+    banner.innerHTML = `<strong>Hasil Seri (Tie):</strong> Terdapat suara tertinggi yang sama (${winners[0].votes} suara / ${pct}%) antara <strong>${names}</strong>.`;
+  }
+}
+
+function renderAdminCandidates() {
+  const list = $("adminCandidateList");
+  applyGridClass(list, db.candidates.length);
+  list.innerHTML = db.candidates.length
+    ? db.candidates.map((c) => candidateCard(c, `<button type="button" class="btn btn-danger btn-sm" style="width:100%" onclick="deleteCandidate('${c.id}')">Hapus</button>`)).join("")
+    : "<p>Belum ada kandidat terdaftar.</p>";
+}
+
+function renderStudentVoting() {
+  const list = $("studentCandidateList");
+  const isStudent = currentSession?.role === "siswa";
+  applyGridClass(list, db.candidates.length);
+  $("votingNotice").textContent = isStudent
+    ? "Silakan pilih salah satu kandidat di bawah ini. Setelah memilih, sesi akan otomatis keluar ke halaman utama."
+    : "Pratinjau halaman voting siswa.";
+  list.innerHTML = db.candidates.length
+    ? db.candidates.map((c) => candidateCard(c, `<button type="button" class="btn btn-sm" style="width:100%" ${isStudent ? "" : "disabled"} onclick="castVote('${c.id}')">Pilih</button>`)).join("")
+    : "<p>Belum ada kandidat yang dibuka untuk pemilihan.</p>";
+}
+
+function renderAll() {
+  renderStats();
+  renderStudentsTable();
+  renderResults();
+  renderAdminCandidates();
+  renderStudentVoting();
+}
+renderAll();
+</script>
+</body>
+</html>
